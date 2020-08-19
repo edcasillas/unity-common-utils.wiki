@@ -1,1 +1,9 @@
-This is the home page of the Common Utils for Unity.
+# Common Utils for Unity.
+A collection of essential tools for any Unity project.
+
+## Table of contents
+- Install and Update
+- Features
+    - Components Cache
+
+(list of features and their documentation still in progress)
