@@ -1,0 +1,1 @@
+A utility class to keep track of a countdown and receive notifications when the remaining minutes or seconds changed.
