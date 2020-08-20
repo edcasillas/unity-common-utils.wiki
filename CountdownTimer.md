@@ -6,3 +6,6 @@ The most common use case for the `CountdownTimer` class is creating a countdown 
 
 ***
 # Example of usage
+Included with the Common Utils there's this component: [SimpleCountdownDisplayController](https://github.com/edcasillas/unity-common-utils/blob/master/Runtime/Scripts/UI/SimpleCountdownDisplayController.cs) which is ready to use.
+
+Take a look at the code for an example of usage. To test this component, attach it to a `Unity.UI.Text` game object and set the desired total time (in seconds) in the inspector.
