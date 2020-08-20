@@ -6,5 +6,6 @@ A collection of essential tools for any Unity project.
 - Features
     - [Components Cache](https://github.com/edcasillas/unity-common-utils/wiki/Components-Cache)
     - [Coroutiner](https://github.com/edcasillas/unity-common-utils/wiki/Coroutiner)
+    - [CountdownTimer](https://github.com/edcasillas/unity-common-utils/wiki/CountdownTimer)
 
 (list of features and their documentation still in progress)
