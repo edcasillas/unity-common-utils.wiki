@@ -9,4 +9,4 @@ There are two variants of these event notifiers:
 - `UnityEventsNotifier` is able to notify about the `Awake`, `Start`, `OnEnable`, `OnDisable`, `OnBecameVisible` and `OnBecameInvisible` events.
 - TriggerNotifier is able to notify about the `OnTriggerEnter` and `OnTriggerExit` events.
 
-Listeners to these events can be added at design-time through the Inspector, or at runtime calling the `Subscribe[event_name]` method of the event notifier component.
+Listeners to these events can be added at design-time through the Inspector, or at runtime calling the `Subscribe[event_name]` method of the event notifier component. Likewise, listeners can be removed by calling `Unsubscribe[event_name]`.
