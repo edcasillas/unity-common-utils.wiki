@@ -5,4 +5,8 @@ Common use cases for these components include:
 - Delay the activation of a game object until another game object is enabled.
 - Execute a script in game object A when game object B collides with any other game object.
 
-(to be continued...)
+There are two variants of these event notifiers:
+- `UnityEventsNotifier` is able to notify about the `Awake`, `Start`, `OnEnable`, `OnDisable`, `OnBecameVisible` and `OnBecameInvisible` events.
+- TriggerNotifier is able to notify about the `OnTriggerEnter` and `OnTriggerExit` events.
+
+Listeners to these events can be added at design-time through the Inspector, or at runtime calling the `Subscribe[event_name]` method of the event notifier component.
