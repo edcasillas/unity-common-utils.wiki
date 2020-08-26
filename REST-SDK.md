@@ -111,3 +111,33 @@ service.Create(playerData, newPlayerId => {
 In the code above, we first created a player data instance locally, then called our service to create it in the backend. We'll receive the ID of this new player in the callback, and we can use it to retrieve the data from the API calling the Get method of the service; this will return a PlayerData object which contains the data stored in the backend, and in the example we use it to modify the name and send the update to the backend through the service. Finally, we get a boolean indicating whether the update was successful in the last callback.
 
 Again, please remember this code is only for demonstration purposes. You would normally not have these calls and callbacks all nested but scattered through different events in your game.
+
+# Extending the REST client
+The `RestClient` class provided with this library is a generic client which sends request with only one predefined header: "Content-Type": "application/json".
+
+In case you want to replace this header, or add additional headers to each call, you can create a class derived from `RestClient` and override the `SetRequestHeaders` method.
+
+Let's say you want to add a Bearer token to all your API calls; you can extend the `RestClient` like this:
+
+```
+public class MyAuthorizedRestClient: RestClient {
+    private readonly string authToken;
+
+    public MyAuthenticatedRestClient(string apiUrl, string authToken): base(apiUrl) => this.authToken = authToken;
+
+    protected override void SetRequestHeaders(UnityWebRequest www) {
+        www.SetRequestHeader("Authorization", $"Bearer {authToken}");
+}
+```
+
+You only care about adding the bearer token to the headers, and the RestClient will take care of everything else. 
+
+When you do this, you don't need to modify your code other than the initialization of the rest client. You would replace this:
+
+`IRestClient restClient = new RestClient("yourApiUrl");`
+
+with this:
+
+`IRestClient restClient = new MyAuthorizedRestClient("yourApiUrl", "yourToken");`
+
+and the rest of the code can remain the same.
