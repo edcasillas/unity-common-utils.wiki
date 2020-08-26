@@ -9,6 +9,7 @@ A collection of essential tools for any Unity project.
     - [CountdownTimer](https://github.com/edcasillas/unity-common-utils/wiki/CountdownTimer)
     - [Dynamic Enums](https://github.com/edcasillas/unity-common-utils/wiki/Dynamic-Enums)
     - [Event Notifiers](https://github.com/edcasillas/unity-common-utils/wiki/Event-Notifiers)
+    - [REST SDK](https://github.com/edcasillas/unity-common-utils/wiki/REST-SDK)
     - [Shaking Transform](https://github.com/edcasillas/unity-common-utils/wiki/Shaking-Transform)
 
 (list of features and their documentation still in progress)
