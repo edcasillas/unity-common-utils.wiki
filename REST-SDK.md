@@ -11,7 +11,8 @@ Using the REST SDK requires a little amount of code. In the following example, w
 
 ```
 public class PlayerData { // Declare the POCO DTO* where the data received by the server will be deserialized.
-    public string Name; // Please note fields in the DTO must be fields, not properties with getters and setters. This is a requirement for the JsonUtility to be able to put data into them.
+    public int Id; // Please note fields in the DTO must be fields, not properties with getters and setters. This is a requirement for the JsonUtility to be able to put data into them.
+    public string Name;
     public int Age;
     // You can have as many fields as necessary here.
 }
@@ -39,7 +40,74 @@ The above example assumes the endpoint at http://www.my-sample-api.com/players/1
 
 ```
 {
+    "Id" : 1,
     "Name" : "John",
     "Age" : 25
 }
 ```
+
+# Good practice: backend services
+A good practice when interacting with a server within your game is to create service classes to encapsulate common backend functionality, and wrap the RestClient inside it. This will help you have your code better structured and will also make writing your unit tests easier.
+
+In this example, we're creating a very simple backend service class for operations related to player data:
+
+```
+public class PlayerDataService : IPlayerDataService {
+    private IRestClient restClient;
+
+    public PlayerDataService(IRestClient restClient) {
+        this.restClient = restClient;
+    }
+
+    public void Create(PlayerData playerData, Action<int> onResponse) {
+        restClient.Post<PlayerData>($"players", playerData, response => {
+            if(response.IsSuccess) onResponse.Invoke(response.Data.Id);
+            else onResponse.Invoke(-1);
+        });
+    }
+
+    public void Get(int playerId, Action<PlayerData> onResponse) {
+        restClient.Get<PlayerData>($"players/{playerId}", response => {
+            if(response.IsSuccess) onResponse.Invoke(response.Data);
+            else onResponse.Invoke(null);
+        });
+    }
+
+    public void Update(int playerId, PlayerData playerData, Action<bool> onResponse) {
+        restClient.Put($"players", playerId, response => {
+            onResponse.Invoke(response.IsSuccess);
+        });
+    }
+}
+```
+Please note this implementation is only for demonstration purposes.
+
+The first method (`Create`) sends a `POST` request to the action relative path `"players"` of the API to create a player in the backend. Assuming that endpoint returns a PlayerData object as response, the service returns the player Id of the newly created player, or a negative number if unsuccessful.
+
+The second method (`Get`) retrieves player data by making a `GET` call to the `$"players/{playerId}"` relative path of the API, and returns the resulting data in a callback.
+
+Finally, the `Update` method sends a PlayerData object to be updated in the server with a `PUT` request to the `"players"` endpoint.
+
+So let's say, for demonstration purposes only, that you want to create a player, then retreive its data and update its name, you could do something like the following:
+
+```
+IPlayerDataService service = new PlayerDataService(new RestClient("http://www.my-sample-api.com/"));
+var playerData = new PlayerData { Name = "John", Age = 25 };
+service.Create(playerData, newPlayerId => {
+    if(newPlayerId > 0) {
+        service.Get(newPlayerId, playerDataFromBackend => {
+            if(playerDataFromBackend != null) {
+                playerDataFromBackend.Name = "John Smith";
+                service.Update(newPlayerId, playerDataFromBackend, dataWasUpdated => {
+                    if(dataWasUpdated) Debug.Log("Everything's ok");
+                    else Debug.LogError("Couldn't update player's data");
+                });
+            }
+        });
+    }
+});
+```
+
+In the code above, we first created a player data instance locally, then called our service to create it in the backend. We'll receive the ID of this new player in the callback, and we can use it to retrieve the data from the API calling the Get method of the service; this will return a PlayerData object which contains the data stored in the backend, and in the example we use it to modify the name and send the update to the backend through the service. Finally, we get a boolean indicating whether the update was successful in the last callback.
+
+Again, please remember this code is only for demonstration purposes. You would normally not have these calls and callbacks all nested but scattered through different events in your game.
