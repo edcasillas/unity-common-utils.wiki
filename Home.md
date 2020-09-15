@@ -11,6 +11,7 @@ A collection of essential tools for any Unity project.
     - [Event Notifiers](https://github.com/edcasillas/unity-common-utils/wiki/Event-Notifiers)
     - [IUnityComponent interface](https://github.com/edcasillas/unity-common-utils/wiki/IUnityComponent-interface)
     - [REST SDK](https://github.com/edcasillas/unity-common-utils/wiki/REST-SDK)
+    - [Serializable Events](https://github.com/edcasillas/unity-common-utils/wiki/Serializable-Events)
     - [Shaking Transform](https://github.com/edcasillas/unity-common-utils/wiki/Shaking-Transform)
 
 (list of features and their documentation still in progress)
