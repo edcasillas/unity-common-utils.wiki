@@ -30,3 +30,25 @@ The `SwipeManager.Instance` singleton provides access to the following propertie
 - `GetSwipeAmountVerticalForFinger(fingerId, relative)`: Gets the swipe amount value on the vertical axis for a specific finger.
 
 ![debug](https://github.com/edcasillas/unity-common-utils-wiki-img/blob/main/swipemanager-debug.png?raw=true)
+
+## Example
+This code snippet has been taken from [YAIR!](https://edu.itch.io/yair), and is used in the `PlayerController` class to make the player jump or switch lanes according to the player's input (swipe up/left/right):
+
+```
+	private void LateUpdate() {
+		if(!isJumping && SwipeManager.Instance.SwipingUp) {
+			jump();
+		}
+		if(!isJumping && currentLane == previousLane) {
+			if(SwipeManager.Instance.SwipingLeft) {
+				if(currentLane > -1) {
+					currentLane--;
+				}
+			} else if(SwipeManager.Instance.SwipingRight) {
+				if(currentLane < 1) {
+					currentLane++;
+				}
+			}
+		}
+	}
+```
