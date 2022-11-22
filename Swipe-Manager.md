@@ -11,3 +11,22 @@ Add an emtpy game object to the scene where you intend to use the Swipe Manager 
 
 If you don't add a `SwipeManager` Component to any game object, a new game object will be created when it's first used. This class guarantees that `.Instance` will always have a valid value.
 
+## API / Usage
+
+The `SwipeManager.Instance` singleton provides access to the following properties and methods:
+- `TouchStarted`: Gets a value indicating whether a touch has started with any finger.
+- `TouchEnded`: Gets a value indicating whether a touch has ended with any finger.
+- `Swiping`: Gets a value indicating whether the user is swiping with any finger.
+- `SwipingHorizontal`: Gets a value indicating whether the user is swiping horizontal with any finger.
+- `SwipingVertical`: Gets a value indicating whether the user is swiping vertical with any finger.
+- `SwipingLeft`: Gets a value indicating whether the user is swiping left with any finger.
+- `SwipingRight`: Gets a value indicating whether the user is swiping right with any finger.
+- `SwipingUp`: Gets a value indicating whether the user is swiping up with any finger.
+- `SwipingDown`: Gets a value indicating whether the user is swiping down with any finger.
+- `Tapped`: Gets a value indicating whether the user tapped with any finger.
+- `SwipeHorizontal`: Indicates the current swiping distance on X axis for each of the supported fingers.
+- `SwipeVertical`: Indicates the current swiping distance on Y axis for each of the supported fingers.
+- `GetSwipeAmountHorizontalForFinger(fingerId, relative)`: Gets the swipe amount value on the horizontal axis for a specific finger.
+- `GetSwipeAmountVerticalForFinger(fingerId, relative)`: Gets the swipe amount value on the vertical axis for a specific finger.
+
+![debug](https://github.com/edcasillas/unity-common-utils-wiki-img/blob/main/swipemanager-debug.png?raw=true)
