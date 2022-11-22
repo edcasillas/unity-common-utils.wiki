@@ -14,5 +14,7 @@ A collection of essential tools for any Unity project.
     - [Scene Autoloader](https://github.com/edcasillas/unity-common-utils/wiki/Scene-Autoloader)
     - [Serializable Events](https://github.com/edcasillas/unity-common-utils/wiki/Serializable-Events)
     - [Shaking Transform](https://github.com/edcasillas/unity-common-utils/wiki/Shaking-Transform)
+    - [Swipe Manager](https://github.com/edcasillas/unity-common-utils/wiki/Swipe-Manager)
+
 
 (list of features and their documentation still in progress)
