@@ -1,6 +1,6 @@
 The **Scene Autoloader** is a tool that allows you to define a starting scene for your game, and start playing from that scene every time you hit the play button on the Unity Editor.
 
-![Scene Autoloader](http://edcasillas.hyperphp.com/resources/common-utils-img/scene_autoloader.png)
+![Scene Autoloader](https://raw.githubusercontent.com/edcasillas/unity-common-utils/master/Runtime/UI/SimpleColorPicker/spectrum_chart.jpg)
 
 This is specially useful when you have one or more scenes loading prerequisites of your game, without which other scenes couldn't run. Your usual workflow would be to edit a scene, then open your initial scene, hit Play, test, then open the scene you were previously editting to continue working.
 
