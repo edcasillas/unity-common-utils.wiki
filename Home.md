@@ -15,6 +15,7 @@ A collection of essential tools for any Unity project.
     - [Serializable Events](https://github.com/edcasillas/unity-common-utils/wiki/Serializable-Events)
     - [Shaking Transform](https://github.com/edcasillas/unity-common-utils/wiki/Shaking-Transform)
     - [Swipe Manager](https://github.com/edcasillas/unity-common-utils/wiki/Swipe-Manager)
+    - [Verbosables (The Verbosable Pattern)](https://github.com/edcasillas/unity-common-utils/wiki/Verbosables-(The-Verbosable-Pattern))
 
 
 (list of features and their documentation still in progress)
