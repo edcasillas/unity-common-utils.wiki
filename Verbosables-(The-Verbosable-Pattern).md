@@ -24,7 +24,31 @@ This code can quickly become tedious and repetitive as you make your components 
 - Set into the context of the game object writing the message, so clicking on the message in Unity's console highlights the appropriate game object.
 
 ## Sample Code
-TODO
+To make a component verbosable: 
+    - Implement the `IVerbosable` interface
+    - Define a source for the verbosable flag, usually a serialized field OR a property setter.
+    - Use the `this.DebugLog` extension method.
 
-## Applicability
-TODO
+```
+public class Player : MonoBehaviour, IVerbosable { // Implementation of the interface 
+    [SerializeField] private bool verbose; // This is the source of the verbosable flag; a serialized field is optional, the source can also be a setter in the IsVerbose property.
+
+    public bool IsVerbose => verbose; // Implementation of the interface
+
+    private void Awake() => this.DebugLog("Called Awake"); // Usage of the extension method
+}
+```
+
+When attached to a game object called `LocalPlayer`, if the `verbose` field is checked in the Inspector view, this component will produce the following message on Awake:
+
+`[Player:LocalPlayer] Called Awake`
+
+You can also spare this boilerplate code by inheriting your component from `EnhancedMonoBehaviour`, which already implements `IVerbosable` and includes a serialized field for the verbosable flag:
+
+```
+public class Player : EnhancedMonoBehaviour {
+    private void Awake() => this.DebugLog("Called Awake");
+}
+```
+
+This code will produce the exact same result as the former.
