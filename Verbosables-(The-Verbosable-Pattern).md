@@ -19,15 +19,15 @@ private void debugLog(string message) {
 }
 ```
 
-This code can quickly become tedious and repetitive as you make your components verbosable. You might also end up in a situation where the code has different definitions in different components. To alleviate this, the Common Utils package includes an `IVerbosable` interface defining a property (`IsVerbose`) to indicate when the instance must send log messages to the console. Once the interface is implemented, the implementor can use the `this.DebugLog` extension to write filtered logs. As an added benefit, log messages written using `this.DebugLog` will: 
+This code can quickly become tedious and repetitive as you make your components verbosable. You might also end up in a situation where the code has different definitions in different components. To alleviate this, the Common Utils package includes an [`IVerbosable`](https://github.com/edcasillas/unity-common-utils/blob/master/Runtime/Scripts/IVerbosable.cs) interface defining a property (`IsVerbose`) to indicate when the instance must send log messages to the console. Once the interface is implemented, the implementor can use the `this.DebugLog` extension to write filtered logs. As an added benefit, log messages written using `this.DebugLog` will: 
 - Be tagged with the name of the class and game object logging the message.
 - Set into the context of the game object writing the message, so clicking on the message in Unity's console highlights the appropriate game object.
 
 ## Sample Code
-To make a component verbosable: 
-    - Implement the `IVerbosable` interface
-    - Define a source for the verbosable flag, usually a serialized field OR a property setter.
-    - Use the `this.DebugLog` extension method.
+To make a component verbosable:
+* Implement the [`IVerbosable`](https://github.com/edcasillas/unity-common-utils/blob/master/Runtime/Scripts/IVerbosable.cs) interface
+* Define a source for the verbosable flag, usually a serialized field OR a property setter.
+* Use the `this.DebugLog` extension method.
 
 ```
 public class Player : MonoBehaviour, IVerbosable { // Implementation of the interface 
