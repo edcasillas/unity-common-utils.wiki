@@ -8,6 +8,7 @@ A collection of essential tools for any Unity project.
     - [Coroutiner](https://github.com/edcasillas/unity-common-utils/wiki/Coroutiner)
     - [CountdownTimer](https://github.com/edcasillas/unity-common-utils/wiki/CountdownTimer)
     - [Dynamic Enums](https://github.com/edcasillas/unity-common-utils/wiki/Dynamic-Enums)
+    - [Enhanced MonoBehaviour](https://github.com/edcasillas/unity-common-utils/wiki/Debuggable-Editors)
     - [Event Notifiers](https://github.com/edcasillas/unity-common-utils/wiki/Event-Notifiers)
     - [IUnityComponent interface](https://github.com/edcasillas/unity-common-utils/wiki/IUnityComponent-interface)
     - [REST SDK](https://github.com/edcasillas/unity-common-utils/wiki/REST-SDK)
