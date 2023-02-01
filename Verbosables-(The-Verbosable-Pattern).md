@@ -43,7 +43,7 @@ When attached to a game object called `LocalPlayer`, if the `verbose` field is c
 
 `[Player:LocalPlayer] Called Awake`
 
-You can also spare this boilerplate code by inheriting your component from `EnhancedMonoBehaviour`, which already implements `IVerbosable` and includes a serialized field for the verbosable flag:
+You can also spare this boilerplate code by inheriting your component from [`EnhancedMonoBehaviour`](https://github.com/edcasillas/unity-common-utils/blob/master/Runtime/Scripts/EnhancedMonoBehaviour.cs), which already implements `IVerbosable` and includes a serialized field for the verbosable flag:
 
 ```
 public class Player : EnhancedMonoBehaviour {
