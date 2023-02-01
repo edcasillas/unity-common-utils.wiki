@@ -1,0 +1,5 @@
+Derive from [`EnhancedMonoBehaviour`](https://github.com/edcasillas/unity-common-utils/blob/master/Runtime/Scripts/EnhancedMonoBehaviour.cs) instead of `MonoBehaviour` to get access to the following perks for free:
+
+- Expose properties and methods at runtime to the Inspector using the [`[ShowInInspector]`](https://github.com/edcasillas/unity-common-utils/wiki/Debuggable-Editors) attribute, no need to define a separate custom editor.
+- Use the [`this.DebugLog`](https://github.com/edcasillas/unity-common-utils/wiki/Verbosables-(The-Verbosable-Pattern)) extension method to write selective log messages to the console. The `EnhancedMonoBehaviour` base class already implements `IVerbosable` and defines a verbosable flag that can be set in the Inspector.
+- Have the [`IUnityComponent`](https://github.com/edcasillas/unity-common-utils/wiki/IUnityComponent-interface) interface already implemented in the class, so decoupling it from its dependencies becomes easier.
