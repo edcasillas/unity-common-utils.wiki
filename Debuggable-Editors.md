@@ -2,7 +2,7 @@ With Debuggable Editors, you can make use of the `[ShowInInspector]` attribute t
 
 `[ShowInInspector]` does the opposite to the built-in [`[HideInInspector]`](https://docs.unity3d.com/ScriptReference/HideInInspector.html) attribute, except the latter is for fields while the former is for properties and methods.
 
-An example of usage is shown below:
+## Example Usage
 
 ```
 public class SampleObject : MonoBehaviour {
@@ -16,3 +16,5 @@ public class SampleObject : MonoBehaviour {
     [ShowInInspector] public int AddOne(int input) => input + 1;
 }	
 ```
+
+At runtime, the Inspector will look like this when the game object with the `SampleObject` script attached to it is selected:
